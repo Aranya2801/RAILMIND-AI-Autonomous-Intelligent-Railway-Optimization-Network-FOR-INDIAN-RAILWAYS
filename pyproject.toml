@@ -1,30 +1,48 @@
 [build-system]
 requires = ["setuptools>=68", "wheel"]
-build-backend = "setuptools.backends.legacy:build"
+build-backend = "setuptools.build_meta"
 
 [project]
-name = "railmind-ai"
-version = "1.0.0"
-description = "Autonomous Intelligent Railway Optimization Network for Indian Railways"
-authors = [{ name = "RailMind AI Research Team" }]
+name = "railmind"
+version = "0.2.0"
+description = "Corridor simulation, smart-stop decisions and delay prediction for Indian Railways style mixed traffic"
+authors = [{ name = "Aranya Ghosh", email = "aranyaghoshriku2801@gmail.com" }]
 license = { text = "MIT" }
 readme = "README.md"
 requires-python = ">=3.10"
-keywords = ["indian-railways", "deep-learning", "reinforcement-learning",
-            "digital-twin", "smart-transportation", "delay-prediction"]
+keywords = ["indian-railways", "railway-simulation", "train-dispatching",
+            "delay-prediction", "skip-stop", "operations-research"]
 classifiers = [
-    "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: MIT License",
-    "Programming Language :: Python :: 3.10",
-    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+    "matplotlib>=3.8",
 ]
 
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29", "httpx>=0.27"]
+dev = ["pytest>=8", "ruff>=0.5", "fastapi>=0.110", "httpx>=0.27"]
+
+[project.scripts]
+railmind = "railmind.cli:main"
+
 [project.urls]
-Homepage = "https://github.com/railmind-ai/railmind"
-Documentation = "https://railmind-ai.github.io/docs"
-Repository = "https://github.com/railmind-ai/railmind"
+Repository = "https://github.com/Aranya2801/RAILMIND-AI-Autonomous-Intelligent-Railway-Optimization-Network-FOR-INDIAN-RAILWAYS"
 
 [tool.setuptools.packages.find]
-where = ["."]
-include = ["src*"]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]

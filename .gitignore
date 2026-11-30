@@ -21,10 +21,8 @@ models/
 # Data (sensitive / large)
 data/raw/
 data/processed/
-*.csv
 *.parquet
 *.h5
-!data/samples/
 
 # Environment
 .env
@@ -49,3 +47,6 @@ logs/
 .coverage
 htmlcov/
 .pytest_cache/
+
+# quick-run outputs are regenerated; full results are committed
+.ruff_cache/
