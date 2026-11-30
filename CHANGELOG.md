@@ -1,19 +1,21 @@
 # Changelog
 
-## [1.0.0] — 2026-06-13
+## 0.2.0 (November 2026)
 
-### Added
-- **DASSE** (Dynamic AI Smart Stop Engine) — core innovation module
-- **Delay Predictor** — LSTM + TFT ensemble (statistical fallback included)
-- **RL Controller** — Multi-Agent PPO railway controller with reward function
-- **Digital Twin** — National Railway Digital Twin (RailTwin) with simulation
-- **IoT Sensor Manager** — 14 sensor type simulators + anomaly detection
-- **FastAPI server** — REST API exposing all RailMind AI capabilities
-- **Full test suite** — 40+ unit and integration tests
-- **CI/CD Pipeline** — GitHub Actions for Python 3.10/3.11/3.12
-- Real-time data integration: RailYatri H1 2025, PAC Report Feb 2026, IBEF 2026
+First version with working code.
 
-### Research Foundation
-- Multi-task DRL for Railway Rescheduling (ScienceDirect 2024)
-- Causal RL for Single-Track Networks (Elsevier 2025)
-- PPO for Train Trajectory Reconstruction (Int. J. Rail Transportation 2024)
+- Corridor simulator for Howrah to New Delhi over the Grand Chord: 27 stations, 60 trains a day, disturbance model, timetable builder
+- Three dispatching rules: first come first served, priority by class, and a delay-aware rule that weighs passenger-minutes
+- DASSE stop-skipping engine, following section 5 of the proposal, with the changes listed in `docs/method.md`
+- Delay prediction: feature builder, persistence and ridge baselines, gradient boosting
+- `experiments/run_all.py`, which reproduces every table and figure in `docs/results.md`
+- CLI (`railmind timetable`, `railmind simulate`) and a small FastAPI app
+- 25 tests and a GitHub Actions workflow
+- Fixed `pyproject.toml` (it pointed at a build backend that doesn't exist) and the repository links
+- README rewritten around actual results. Figures that didn't match their sources were corrected (see `docs/data_sources.md`)
+- Removed the banner image
+- Moved the proposal PDF to `docs/proposal_v3.pdf`
+
+## 0.1.0 (June 2026)
+
+- Design proposal (`docs/proposal_v3.pdf`) and README. No code yet.
